@@ -57,3 +57,7 @@ Kid Lock installs a [Quartz event tap](https://developer.apple.com/documentation
 ## Uninstall
 
 Turn off **Start at Login** if you enabled it, quit the app, move `~/Applications/KidLock.app` to the Trash, and remove it from the Accessibility list.
+
+## License
+
+[MIT](LICENSE)
