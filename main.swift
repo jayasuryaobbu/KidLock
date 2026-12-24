@@ -151,12 +151,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func refresh() {
         let locked = filter.locked
-        let image = NSImage(systemSymbolName: locked ? "lock.fill" : "keyboard",
-                            accessibilityDescription: locked ? "Keyboard locked" : "Keyboard unlocked")
-        image?.isTemplate = true
-        statusItem.button?.image = image
-        statusItem.button?.title = locked ? " Locked" : ""
-        statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.image = statusIcon(locked: locked)
         statusItem.button?.toolTip = "Click to \(locked ? "unlock" : "lock") the keyboard. Right-click for options."
 
         if locked {

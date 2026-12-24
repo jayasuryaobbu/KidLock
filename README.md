@@ -49,7 +49,8 @@ Kid Lock installs a [Quartz event tap](https://developer.apple.com/documentation
 
 | File | Purpose |
 | --- | --- |
-| `main.swift` | Menu bar icon, floating box and event tap |
+| `main.swift` | Menu bar item, floating box and event tap |
+| `StatusIcon.swift` | Keyboard icon with a closed or open lock |
 | `KeyFilter.swift` | Rules for which events are blocked |
 | `tests/main.swift` | Tests for those rules |
 | `build.sh` | Test, build and install |
