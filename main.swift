@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var source: CFRunLoopSource?
     private var panel: NSPanel!
     private var panelNote: NSTextField!
+    private let backlight = KeyboardBacklight()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -117,6 +118,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         lock.target = self
         menu.addItem(withTitle: "Shortcut: ⌃⌥⌘L", action: nil, keyEquivalent: "")
         menu.addItem(.separator())
+        if let backlight {
+            menu.addItem(brightnessItem(backlight))
+            menu.addItem(.separator())
+        }
         let login = menu.addItem(withTitle: "Start at Login",
                                  action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
@@ -127,6 +132,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
+    }
+
+    /// A menu row with a "Keyboard Brightness" slider.
+    private func brightnessItem(_ backlight: KeyboardBacklight) -> NSMenuItem {
+        let title = NSTextField(labelWithString: "Keyboard Brightness")
+        title.font = .boldSystemFont(ofSize: NSFont.smallSystemFontSize)
+        title.frame = NSRect(x: 14, y: 30, width: 212, height: 16)
+
+        let slider = NSSlider()
+        slider.cell = BlueSliderCell()
+        slider.minValue = 0
+        slider.maxValue = 1
+        slider.doubleValue = Double(backlight.brightness)
+        slider.target = self
+        slider.action = #selector(brightnessChanged)
+        slider.isContinuous = true
+        slider.frame = NSRect(x: 38, y: 6, width: 164, height: 20)
+        slider.setAccessibilityLabel("Keyboard Brightness")
+
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: 240, height: 50))
+        view.addSubview(title)
+        view.addSubview(slider)
+        for (name, x) in [("light.min", 14.0), ("light.max", 208.0)] {
+            let icon = NSImageView(frame: NSRect(x: x, y: 7, width: 18, height: 18))
+            icon.image = NSImage(systemSymbolName: name, accessibilityDescription: nil)
+            icon.contentTintColor = .secondaryLabelColor
+            view.addSubview(icon)
+        }
+
+        let item = NSMenuItem()
+        item.view = view
+        return item
+    }
+
+    @objc private func brightnessChanged(_ slider: NSSlider) {
+        backlight?.brightness = slider.floatValue
     }
 
     @objc private func toggleLogin() {

@@ -6,6 +6,7 @@ A tiny macOS menu bar app that locks the keyboard, so small hands can't type, cl
 
 - Lock or unlock with one click on the menu bar icon, or with **⌃⌥⌘L** (Control + Option + Command + L)
 - Blocks typing, keyboard shortcuts such as ⌘Q, and media, volume and brightness keys
+- Keyboard brightness slider in the right-click menu
 - Shows a floating "Keyboard locked" box with an **Unlock** button
 - Optional **Start at Login**
 - No network access, and nothing you type is stored
@@ -33,6 +34,7 @@ The first time, allow the app to block keys: open **System Settings → Privacy 
 | To | Do this |
 | --- | --- |
 | Lock or unlock | Click the menu bar icon, or press ⌃⌥⌘L |
+| Change keyboard brightness | Right-click the icon and drag the slider |
 | Unlock with the mouse | Click **Unlock** in the floating box |
 | Start automatically | Right-click the icon → **Start at Login** |
 | Quit | Right-click the icon → **Quit Kid Lock** |
@@ -41,6 +43,7 @@ The first time, allow the app to block keys: open **System Settings → Privacy 
 
 - The **power / Touch ID button** can't be blocked.
 - While a **password field** is active, macOS hides keystrokes from other apps, so keys can get through. The floating box warns you when this happens.
+- The brightness slider uses a private macOS framework (CoreBrightness), so a macOS update could break it. macOS may also change the brightness by itself.
 - The app is signed only for local use. After rebuilding, you may need to remove it from the Accessibility list and add it again.
 
 ## How it works
@@ -53,6 +56,8 @@ Kid Lock installs a [Quartz event tap](https://developer.apple.com/documentation
 | `StatusIcon.swift` | Keyboard icon with a closed or open lock |
 | `KeyFilter.swift` | Rules for which events are blocked |
 | `tests/main.swift` | Tests for those rules |
+| `KeyboardBacklight.swift` | Reads and sets keyboard brightness |
+| `BlueSliderCell.swift` | Blue fill for the brightness slider |
 | `build.sh` | Test, build and install |
 
 ## Uninstall

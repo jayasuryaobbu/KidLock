@@ -10,7 +10,7 @@ swiftc KeyFilter.swift tests/main.swift -o build/tests
 APP="build/KidLock.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-swiftc -O KeyFilter.swift StatusIcon.swift main.swift -o "$APP/Contents/MacOS/KidLock"
+swiftc -O KeyFilter.swift StatusIcon.swift KeyboardBacklight.swift BlueSliderCell.swift main.swift -o "$APP/Contents/MacOS/KidLock"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
